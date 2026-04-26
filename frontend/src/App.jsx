@@ -12,7 +12,7 @@ function App() {
 
   const fetchItems = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/items');
+      const res = await axios.get('https://mern-item-manager-jum0.onrender.com');
       setItems(res.data);
     } catch (err) {
       console.error('Error fetching items:', err);
@@ -30,7 +30,7 @@ function App() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/items', formData);
+      await axios.post('https://mern-item-manager-jum0.onrender.com', formData);
       fetchItems();
       setFormData({ name: '', price: '', description: '', category: '' });
     } catch (err) {
@@ -40,7 +40,7 @@ function App() {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/items/${id}`);
+      await axios.delete(`https://mern-item-manager-jum0.onrender.com`);
       fetchItems();
     } catch (err) {
       console.error('Error deleting item:', err);
